@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\mario\OneDrive\Projects\FIleWatcher\FileWatcher\obj\Debug\
+C:\Users\mario\source\repos\FIleWatcher\FileWatcher\obj\Debug\
 FileWatcher
 none
 false
 DEBUG;TRACE
-C:\Users\mario\OneDrive\Projects\FIleWatcher\FileWatcher\App.xaml
-81730919236
-
-16-1243232328
-181978638111
-Changelog.xaml;DirectoryWatcher.xaml;Errorbehandlung.xaml;Logs_Bereinigung.xaml;MainWindow.xaml;SetPath.xaml;ShowLog.xaml;Stats.xaml;
+C:\Users\mario\source\repos\FIleWatcher\FileWatcher\App.xaml
+112058055576
+32138090391
+22342985177
+22-728263453
+Changelog.xaml;Classes\CORE\FileSystem\FiileDetailsWindow.xaml;DirectoryWatcher.xaml;Errorbehandlung.xaml;FileWatcher_Settings.xaml;Logs_Bereinigung.xaml;MainWindow.xaml;SetPath.xaml;ShowInfra.xaml;ShowLog.xaml;Stats.xaml;
 
 False
 

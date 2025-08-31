@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo\\filewatcher\\filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo\\filewatcher\\filewatcher\\classes\\filesystem\\fileoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\filesystem\\fileoperations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo\\filewatcher\\filewatcher\\classes\\filesystem\\init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\filesystem\\init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo\\filewatcher\\filewatcher\\setpath.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\setpath.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Init.cs",
+              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\Classes\\FileSystem\\Init.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\FileSystem\\Init.cs",
+              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\Classes\\FileSystem\\Init.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\FileSystem\\Init.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAlwGAAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T13:40:13.481Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FIleOperations.cs",
+              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\Classes\\FileSystem\\FIleOperations.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\FileSystem\\FIleOperations.cs",
+              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\Classes\\FileSystem\\FIleOperations.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\FileSystem\\FIleOperations.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA1wCwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T14:08:56.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SetPath.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\SetPath.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\SetPath.xaml.cs",
+              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\SetPath.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\SetPath.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T13:50:33.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml.cs",
+              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAPAAAAAAAAAAAAAjwBUBAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-31T13:39:49.419Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

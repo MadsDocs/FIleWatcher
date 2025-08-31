@@ -31,7 +31,7 @@ namespace FileWatcher.Classes.FileSystem
 
         private static Logger log = new Logger();
 
-        public string Fwversion { get => ReadVersion(); }
+        //public string Fwversion { get => ReadVersion(); }
 
         public void _Init()
         {
@@ -95,12 +95,7 @@ namespace FileWatcher.Classes.FileSystem
                     }
                     else
                     {
-                        string fwversion = ReadVersion();
-                        RegistryKey key;
-                        key = Registry.CurrentUser.CreateSubKey("FileWatcher");
-                        key.SetValue("Dir", currdir);
-                        key.SetValue("Version", fwversion);
-                        key.Close();
+                        
                     }
                 }
                 catch ( Exception ex )
@@ -125,31 +120,19 @@ namespace FileWatcher.Classes.FileSystem
             }
         }
 
-        public string ReadVersion ()
+        public void ReadVersion ()
         {
             //BLA
-            try
-            {
-                RegistryKey version;
-                version = Registry.CurrentUser.OpenSubKey("FileWatcher");
-                version.GetValue("Version");
-
-                if (version.ToString() == string.Empty)
-                {
-                    //Tja, dann ist wohl noch nie was in die Registry geschrieben worden!
-                    // Und wir werden wohl oder übel die Version über die Assembly auslesen müssen!
-                    return Assembly.GetExecutingAssembly().GetName().Version.ToString();
-                }
-                else
-                {
-                    string dVersion = version.GetValue("Version").ToString();
-                    return dVersion;
-                }
+             try
+               {
+                var fileWatcherVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+                MainWindow main = new MainWindow();
+                main.lbl_fwversion.Content = "Version: " + fileWatcherVersion;
             }
             catch ( Exception ex)
             {
                 log.ExLogger(ex);
-                return null;
+                //return null;
             }
          
         }

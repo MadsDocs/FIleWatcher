@@ -1,30 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 using System.IO;
 using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
-using System.Reflection;
 
 using FileWatcher.Classes.Logging;
 using FileWatcher.Classes.FileSystem;
-using System.Text.RegularExpressions;
-using System.Threading;
 using System.Windows.Threading;
-using System.Net;
 using System.Diagnostics;
+using System.Security.Principal;
+
+using System.Text.RegularExpressions;
+using System.Security.AccessControl;
+
+using System.Threading.Tasks;
+using System.Web.UI.WebControls.Expressions;
+using System.Web.UI.WebControls;
+using FileWatcher.Properties;
+using FileWatcher.Classes.CORE.FileSystem;
+
+
 
 namespace FileWatcher
 {
@@ -35,13 +33,17 @@ namespace FileWatcher
     public partial class MainWindow : Window
     {
         private static int counter = 0;
-        private static FileSystemWatcher fsw = new FileSystemWatcher();
+        public static FileSystemWatcher fsw = new FileSystemWatcher();
         private Errorbehandlung behandlung = new Errorbehandlung();
-        private Classes.Statics st;
+        //private readonly Classes.Statics st;
         private Logger logger = new Logger();
         private static Logger log = new Logger();
         private static FIleOperations fo = new FIleOperations();
-        private List<String> gDrives = new List<string>();
+        private static string LoggerDirPath;
+        private static ShowLog logs = new ShowLog();
+        
+        public static string pfad = log.GetPath();
+        private int pfcounter = 0;
 
         public MainWindow()
         {
@@ -52,17 +54,47 @@ namespace FileWatcher
             inti._Init();
             lbl_fwversion.Content = "Installierte Version: " + inti.Fwversion;
             lbl_Messages.Visibility = Visibility.Hidden;
-            lbl_ordner.Content = "LogOrdner: " + FIleOperations.getLoggerDir(); 
+
+            try
+            {
+                lbl_ordner.Content = "LogOrdner: " + FIleOperations.getLoggerDir();
+                LoggerDirPath = FIleOperations.getLoggerDir();
+            }
+            catch ( Exception ex )
+            {
+                MessageBox.Show(@"Konnte lbl_ordner_content nicht binden!" + "\t" + ex.Message, "getLoggerDir ist null", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                Environment.Exit(-1);
+            }
+             
 
             if ( File.Exists (Classes.Statics.appdata + @"\FileWatcher\save"))
             {
-                string pfad = log.GetPath();
-                Logger.Path = pfad;
-
                 SetPathMenu.IsEnabled = false;
             }
 
+            
 
+            //Enable or disable the Stats / entries Window:
+            if ( Init.is_entriesenabled == true )
+            {
+                
+                logs.Show();
+                logs.rdb_showEntry.IsChecked = true;
+            }
+            else
+            {
+                //We will show no logs...
+            }
+
+            if ( Init.is_statsenabled == true)
+            {
+                logs.btn_showstats.IsEnabled = true;
+            }
+            else
+            {
+                logs.btn_showstats.IsEnabled = false;
+            }
         }
 
         private void btn_go_Click(object sender, RoutedEventArgs e)
@@ -70,30 +102,33 @@ namespace FileWatcher
             try
             {
                 //Check if the Logger Dir is empty!
-                string loggerDir = FIleOperations.getLoggerDir();
-                if (loggerDir == string.Empty)
+               
+                if (LoggerDirPath == string.Empty)
                 {
                     MessageBox.Show("Konnte keinen Log Ordner finden! Bitte einmal SetPath ausführen!", "Logger Dir nicht gefunden!", MessageBoxButton.OK, MessageBoxImage.Error);
                   
                 }
                 else
                 {
+
                     string path = cmb_festplatten.SelectedItem.ToString();
+                    string trimmedpath = path.Substring(0,3);
+
                     lbl_Messages.Visibility = Visibility.Visible;
                     lbl_Messages.Content = "Überwachung gestartet!";
 
                     if (path == string.Empty)
                     {
-
+                        logger._wLogger("Pfad is empty, skipping..");
                     }
                     else
                     {
-                        fsw.Path = path;
+                        fsw.Path = trimmedpath;
                         fsw.IncludeSubdirectories = true;
                         fsw.Filter = "*.*";
 
 
-                        fsw.NotifyFilter = NotifyFilters.LastAccess | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
+                        /*fsw.NotifyFilter = NotifyFilters.LastAccess | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
 
                         if (fsw.EnableRaisingEvents == false)
                         {
@@ -111,7 +146,9 @@ namespace FileWatcher
                         fsw.Changed += Fsw_Changed;
                         fsw.Created += Fsw_Created;
                         fsw.Renamed += Fsw_Renamed;
-                        fsw.Deleted += Fsw_Deleted;
+                        fsw.Deleted += Fsw_Deleted;*/
+
+                        InitializeFileSystemWatcher();
 
                     }
                 }
@@ -126,31 +163,48 @@ namespace FileWatcher
 
             }
         }
-
-        private void Fsw_Deleted(object sender, FileSystemEventArgs e)
+        /*
+        private async void Fsw_Deleted(object sender, FileSystemEventArgs e)
         {
             try
             {
-                FileInfo info = new FileInfo(e.Name);
-                string owner = fo.GetOwnerofFile(e.Name);
-                if (info.Name == "entries.log" || info.Name == "log.log")
-                {
+                await Task.Run(() => {
 
-                }
-                else
-                {
-                    if ( owner == string.Empty)
+                    FileInfo info = new FileInfo(e.Name);
+                    string owner = fo.GetOwnerofFile(e.Name);
+                    string windir = Environment.GetEnvironmentVariable("windir");
+                    logger._wLogger("Found windir under" + windir);
+
+                    if (info.Name == "entries.log" || info.Name == "log.log" || info.Name == "error.log")
                     {
-                        logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+
+                    }
+                    else if (info.Extension.Equals(".pf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pfcounter++;
+                        logger._wLogger("Skipping .pf Files...");
+                        logger._wLogger("Current PF Counter: " + pfcounter);
+                    }
+                    else if (info.FullName.StartsWith(windir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        logger._wLogger("Skipping files in %windir% directory...");
                     }
                     else
                     {
-                        DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
-                        counter++;
+                        if (string.IsNullOrEmpty(owner))
+                        {
+                            logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+                        }
+                        else
+                        {
+                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            counter++;
+                        }
                     }
+                    //Original Code
 
-               
-                }
+                });
+                
             }
             catch (Exception ex)
             {
@@ -160,28 +214,45 @@ namespace FileWatcher
 
         }
 
-        private void Fsw_Renamed(object sender, FileSystemEventArgs e)
+        /*private async void Fsw_Renamed(object sender, FileSystemEventArgs e)
         {
             try
             {
-                FileInfo info = new FileInfo(e.Name);
-                string owner = fo.GetOwnerofFile(e.Name);
-                if (info.Name == "entries.log" || info.Name == "log.log")
-                {
-                }
-                else
-                {
-                    if (owner == string.Empty)
+                await Task.Run(() => {
+                    FileInfo info = new FileInfo(e.Name);
+                    string owner = fo.GetOwnerofFile(e.Name);
+                    string windir = Environment.GetEnvironmentVariable("windir");
+                    logger._wLogger("Found windir under" + windir);
+
+                    if (info.Name == "entries.log" || info.Name == "log.log" || info.Name == "error.log")
                     {
-                        logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+
+                    }
+                    else if (info.Extension.Equals(".pf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pfcounter++;
+                        logger._wLogger("Skipping .pf Files...");
+                        logger._wLogger("Current PF Counter: " + pfcounter);
+                    }
+                    else if (info.FullName.StartsWith(windir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        logger._wLogger("Skipping files in %windir% directory...");
                     }
                     else
                     {
-                        DisplayFiles(WatcherChangeTypes.Renamed, e.FullPath, owner);
-                        counter++;
+                        if (string.IsNullOrEmpty(owner))
+                        {
+                            logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+                        }
+                        else
+                        {
+                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            counter++;
+                        }
                     }
-                   
-                }
+                });
+               
+
             }
             catch (Exception ex)
             {
@@ -189,29 +260,48 @@ namespace FileWatcher
             }
         }
 
-        private void Fsw_Created(object sender, FileSystemEventArgs e)
+        private async void Fsw_Created(object sender, FileSystemEventArgs e)
         {
             try
             {
-                FileInfo info = new FileInfo(e.Name);
-                string owner = fo.GetOwnerofFile(e.Name);
-
-
-                if (info.Name == "entries.log" || info.Name == "log.log" )
+                await Task.Run(() =>
                 {
-                }
-                else
-                {
-                    if (owner == string.Empty)
+                    FileInfo info = new FileInfo(e.Name);
+                    string owner = fo.GetOwnerofFile(e.Name);
+                    string windir = Environment.GetEnvironmentVariable("windir");
+                    logger._wLogger("Found windir under" + windir);
+
+                    if (info.Name == "entries.log" || info.Name == "log.log" || info.Name == "error.log")
                     {
-                        logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+
+                    }
+                    else if (info.Extension.Equals(".pf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pfcounter++;
+                        logger._wLogger("Skipping .pf Files...");
+                        logger._wLogger("Current PF Counter: " + pfcounter);
+                    }
+                    else if (info.FullName.StartsWith(windir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        logger._wLogger("Skipping files in %windir% directory...");
                     }
                     else
                     {
-                        DisplayFiles(WatcherChangeTypes.Created, e.FullPath, owner);
-                        counter++;
+                        if (string.IsNullOrEmpty(owner))
+                        {
+                            logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+                        }
+                        else
+                        {
+                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            counter++;
+                        }
                     }
-                }
+                });
+                
+
+
+
             }
             catch (Exception ex)
             {
@@ -222,29 +312,107 @@ namespace FileWatcher
 
         }
 
-        private void Fsw_Changed(object sender, FileSystemEventArgs e)
+        private async void Fsw_Changed(object sender, FileSystemEventArgs e)
         {
             try
             {
-                FileInfo info = new FileInfo(e.Name);
-                string owner = fo.GetOwnerofFile(e.Name);
+                await Task.Run(() => {
 
-                if (info.Name == "entries.log" || info.Name == "log.log" )
-                {
-                }
-                else
-                {
-                    if (owner == string.Empty)
+                    FileInfo info = new FileInfo(e.Name);
+                    string owner = fo.GetOwnerofFile(e.Name);
+                    string windir = Environment.GetEnvironmentVariable("windir");
+                    logger._wLogger("Found windir under" + windir);
+
+                    if (info.Name == "entries.log" || info.Name == "log.log" || info.Name == "error.log")
                     {
-                        logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+
+                    }
+                    else if (info.Extension.Equals(".pf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pfcounter++;
+                        logger._wLogger("Skipping .pf Files...");
+                        logger._wLogger("Current PF Counter: " + pfcounter);
+                    }
+                    else if (info.FullName.StartsWith(windir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        logger._wLogger("Skipping files in %windir% directory...");
                     }
                     else
                     {
-                        DisplayFiles(WatcherChangeTypes.Changed, e.FullPath, owner);
-                        counter++;
+                        if (string.IsNullOrEmpty(owner))
+                        {
+                            logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+                        }
+                        else
+                        {
+                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            counter++;
+                        }
                     }
-                }
+                });
+               
 
+
+            }
+            catch (Exception ex)
+            {
+                log.ExLogger(ex);
+            }
+        }
+        */
+        private void InitializeFileSystemWatcher()
+        {
+            //fsw.Path = @"C:\";
+            fsw.IncludeSubdirectories = true;
+            fsw.Filter = "*.*";
+            fsw.NotifyFilter = NotifyFilters.LastAccess | NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.DirectoryName;
+
+            fsw.Changed += OnFileSystemEvent;
+            fsw.Created += OnFileSystemEvent;
+            fsw.Deleted += OnFileSystemEvent;
+            fsw.Renamed += OnFileSystemEvent;
+
+            fsw.EnableRaisingEvents = true;
+        }
+
+        private async void OnFileSystemEvent (object sender, FileSystemEventArgs e)
+        {
+            try
+            {
+                await Task.Run(() =>
+                {
+                    FileInfo info = new FileInfo(e.FullPath);
+                    string owner = fo.GetOwnerofFile(e.FullPath);
+
+                    if (info.Name == "entries.log" || info.Name == "log.log" || info.Name == "error.log")
+                    {
+                        // Skip log files
+                    }
+                    else if (info.Extension.Equals(".pf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        pfcounter++;
+                        logger._wLogger("Skipping .pf Files...");
+                        logger._wLogger("Current PF Counter: " + pfcounter);
+                    }
+                    else if (info.FullName.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.Windows), StringComparison.OrdinalIgnoreCase))
+                    {
+                        logger._wLogger("Skipping files in Windows directory...");
+                    }
+                    else
+                    {
+                        if (string.IsNullOrEmpty(owner))
+                        {
+                            //logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
+                            DisplayFiles(e.ChangeType, e.FullPath,"");
+                            counter++;
+                        }
+                        else
+                        {
+                            DisplayFiles(e.ChangeType, e.FullPath, owner);
+                            counter++;
+                        }
+                    }
+                });
             }
             catch (Exception ex)
             {
@@ -259,7 +427,7 @@ namespace FileWatcher
 
             try
             {
-                if (watcherTypes == WatcherChangeTypes.Changed)
+                /*if (watcherTypes == WatcherChangeTypes.Changed)
                 {
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes, owner); }));
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
@@ -286,7 +454,15 @@ namespace FileWatcher
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
-                }
+                }*/
+
+                Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+                {
+                    AddtoList($"{DateTime.Now} -> {FileName} - {watcherTypes}", watcherTypes, owner);
+                    AutoScroll();
+                    DisplayCounter();
+                    log.LogEntrys(FileName, DateTime.Now, watcherTypes);
+                }));
             }
             catch (Exception ex)
             {
@@ -296,22 +472,24 @@ namespace FileWatcher
 
         public void AddtoList(string text, WatcherChangeTypes types, string owner)
         {
+            string addlist = text + owner;
+
             switch (types)
             {
                 case WatcherChangeTypes.Changed:
-                    lstview_anzeige.Items.Add(text);
+                    lstview_anzeige.Items.Add(addlist);
                     break;
                 case WatcherChangeTypes.Created:
-                    lstview_anzeige.Items.Add(text);
+                    lstview_anzeige.Items.Add(addlist);
                     break;
                 case WatcherChangeTypes.Deleted:
-                    lstview_anzeige.Items.Add(text);
+                    lstview_anzeige.Items.Add(addlist);
                     break;
                 case WatcherChangeTypes.Renamed:
-                    lstview_anzeige.Items.Add(text);
+                    lstview_anzeige.Items.Add(addlist);
                     break;
                 default:
-                    lstview_anzeige.Items.Add(text);
+                    lstview_anzeige.Items.Add(addlist);
                     break;
             }
         }
@@ -375,31 +553,35 @@ namespace FileWatcher
             {
                 //Alle verfügbaren Festplatten herausfinden, in eine Liste speichern
                 DriveInfo[] drives = DriveInfo.GetDrives();
-                
+                int counter = 0;
 
                 foreach (var d in drives)
                 {
-                    if (d.IsReady)
+                    switch (d.DriveType)
                     {
-                        if ( d.DriveType == DriveType.CDRom)
-                        {
-                            // Wir ignorieren einfach mal jegliche DVD Drives...
-                            logger._wLogger(" DVD Drive found... aborting!");
-                            
-                        }
-                        else
-                        {
+                        case DriveType.CDRom:
+                            logger._wLogger("DVD / CD ROM found... aborting");
+                            counter++;
+                            break;
+                        case DriveType.Unknown:
+                            logger._wLogger("Unknown Drive found, aborting");
+                            counter++;
+                            break;
+                        case DriveType.Fixed:
                             cmb_festplatten.Items.Add(d + d.VolumeLabel);
-                        }
-                        
-                    }
-                    else
-                    {
-                        logger._wLogger(" No ready Drives found... aborting...");
-                        MessageBox.Show("Es wurden keine Festplatten gefunden die angezeigt werden können!", "", MessageBoxButton.OK, MessageBoxImage.Error);
+                            counter++;
+                            break;
+                        case DriveType.Network:
+                            cmb_festplatten.Items.Add(d + d.VolumeLabel);
+                            counter++;
+                            break;
+                        default:
+                            logger._wLogger(" No ready Drives found... aborting...");
+                            break;
                     }
 
                 }
+                log._wLogger("Found " + counter + " Drives....");
             }
             catch (Exception ex)
             {
@@ -418,13 +600,74 @@ namespace FileWatcher
         {
             try
             {
-                ///TODO: Implment a better Design to Show Information...
-                var item = lstview_anzeige.SelectedItems[0];
-                MessageBox.Show(item.ToString(), "Detailierte Informationen",MessageBoxButton.OK, MessageBoxImage.Information);
+                if(lstview_anzeige.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select an item to show the details!", "No item selected", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                var selectedItem = lstview_anzeige.SelectedItem;
+                
+                if (selectedItem == null)
+                {
+                    MessageBox.Show("The selected item is either invalid or not found.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Beispiel: Anzeigen der Details des ausgewählten Elements
+                string itemContent = selectedItem.ToString();
+                string[] details = itemContent.Split(new[] { " -> ", " - " }, StringSplitOptions.None);
+
+                if (details.Length >= 3)
+                {
+                    string date = details[0];
+                    string fileName = details[1];
+                    string action =  details[2];
+
+                    //get only the filename from the filename variable
+                    FileInfo fileInfo = new FileInfo(fileName);
+                    string extension = fileInfo.Extension;
+
+                    /*if (string.IsNullOrEmpty(extension))
+                    {
+                        string message = $"Date: {date}\nFileName: {fileName}\nAction: {action}\nType: Directory";
+                        MessageBox.Show(message, "Information", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }
+                    else
+                    {
+                        int extensionIndex = fileName.LastIndexOf(extension, StringComparison.OrdinalIgnoreCase);
+                        int lastIndex = fileName.LastIndexOf("\\", extensionIndex, StringComparison.OrdinalIgnoreCase);
+
+                        string fileNameWithoutPath = fileName.Substring(lastIndex + 1);
+
+                        string message = $"Date: {date}\nFileName: {fileNameWithoutPath}\nAction: {action}\nType: File";
+                        MessageBox.Show(message, $"{fileNameWithoutPath}", MessageBoxButton.OK, MessageBoxImage.Information);
+                    }*/
+
+                    string type = string.IsNullOrEmpty(extension) ? "Directory" : "File";
+                    var fileDetailsWindow = new FiileDetailsWindow(date, fileName, action, type);
+                    fileDetailsWindow.ShowDialog();
+                }
+                else if(details.Length == 2)
+                {
+                    string date = details[0];
+                    string action = details[2];
+
+                    var fileDetailsWindow = new FiileDetailsWindow(date, string.Empty, action, "Unknown");
+                    fileDetailsWindow.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Can´t find fileinformation.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                
+
+
             }
             catch (Exception ex)
             {
                 log._eLogger(ex);
+                MessageBox.Show(ex.Message);
             }
             
         }
@@ -459,7 +702,7 @@ namespace FileWatcher
             }
             catch ( Exception ex)
             {
-
+                log.ExLogger(ex);
             }
             
         }
@@ -473,7 +716,7 @@ namespace FileWatcher
             }
             catch ( Exception ex)
             {
-
+                log.ExLogger(ex);
             }
             
         }
@@ -494,6 +737,18 @@ namespace FileWatcher
         {
             Changelog log = new Changelog();
             log.ShowDialog();
+        }
+
+        private void ShowInfra(object sender, RoutedEventArgs e)
+        {
+            ShowInfra infra = new ShowInfra();
+            infra.Show();
+        }
+
+        private void lbl_Settings_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            FileWatcher.FileWatcher_Settings settings = new FileWatcher_Settings();
+            settings.Show();
         }
     }
 }
