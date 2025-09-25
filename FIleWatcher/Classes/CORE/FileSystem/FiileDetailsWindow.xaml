@@ -4,18 +4,16 @@
     Title="File Details" Height="200" Width="400">
     <Grid>
         <StackPanel>
-            <TextBlock Text="Date:" FontWeight="Bold"/>
             <TextBlock x:Name="txtDate"/>
-            <TextBlock Text="FileName:" FontWeight="Bold"/>
+            <TextBlock Text="Date:" FontWeight="Bold" Width="360"/>
+            <TextBlock Text="FileName:" FontWeight="Bold" Width="361"/>
+            <TextBlock Text="Action:" FontWeight="Bold" Width="362"/>
+            <TextBlock Text="Type:" FontWeight="Bold" Width="362"/>
             <TextBlock x:Name="txtFileName"/>
-            <TextBlock Text="Action:" FontWeight="Bold"/>
-            <TextBlock x:Name="txtAction"/>
-            <TextBlock Text="Type:" FontWeight="Bold"/>
-            <TextBlock x:Name="txtType"/>
-            <TextBlock Text="Open in Explorer:" FontWeight="Bold"/>
-            <TextBlock>
-            <Hyperlink x:Name="linkFilePath" Click="LinkFilePath_Click">Open</Hyperlink>
-            </TextBlock>
+            <TextBlock Text="Open in Explorer:" FontWeight="Bold" Width="364"/>
+            <TextBlock Width="308"><Hyperlink x:Name="linkFilePath" Click="LinkFilePath_Click"><Run Text="Open"/></Hyperlink></TextBlock>
+            <TextBlock x:Name="txtAction" Width="356"/>
+            <TextBlock x:Name="txtType" Width="360"/>
         </StackPanel>
     </Grid>
 </Window>

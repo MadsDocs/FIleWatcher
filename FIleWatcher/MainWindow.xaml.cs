@@ -21,6 +21,11 @@ using System.Web.UI.WebControls.Expressions;
 using System.Web.UI.WebControls;
 using FileWatcher.Properties;
 using FileWatcher.Classes.CORE.FileSystem;
+using System.Text;
+using System.Net.Sockets;
+using System.Threading;
+
+using System.Net.NetworkInformation;
 
 
 
@@ -41,7 +46,9 @@ namespace FileWatcher
         private static FIleOperations fo = new FIleOperations();
         private static string LoggerDirPath;
         private static ShowLog logs = new ShowLog();
-        
+        private static bool is_senddataenabled = false;
+
+
         public static string pfad = log.GetPath();
         private int pfcounter = 0;
 
@@ -94,6 +101,26 @@ namespace FileWatcher
             else
             {
                 logs.btn_showstats.IsEnabled = false;
+            }
+
+            //Check if sendData is enabled in the settings
+            if (File.Exists(Classes.Statics.appdata + @"\FileWatcher\settings.settings"))
+            {
+                StreamReader settingsreader = new StreamReader(Classes.Statics.appdata + @"\FileWatcher\settings.settings");
+                string content = settingsreader.ReadToEnd();
+                if (content.Contains("SendData=true"))
+                {
+                    logger._wLogger("SendData is enabled in the settings...");
+                    is_senddataenabled = true;
+                }
+                else
+                {
+                    is_senddataenabled = false;
+                }
+            }
+            else
+            {
+                is_senddataenabled = false;
             }
         }
 
@@ -420,7 +447,7 @@ namespace FileWatcher
             }
         }
 
-        void DisplayFiles ( WatcherChangeTypes watcherTypes, string FileName, string owner, string oldname = null)
+        async Task DisplayFiles ( WatcherChangeTypes watcherTypes, string FileName, string owner, string oldname = null)
         {
 
             Logger logger = new Classes.Logging.Logger();
@@ -456,13 +483,62 @@ namespace FileWatcher
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
                 }*/
 
-                Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+                
+                
+
+                if (is_senddataenabled)
                 {
-                    AddtoList($"{DateTime.Now} -> {FileName} - {watcherTypes}", watcherTypes, owner);
-                    AutoScroll();
-                    DisplayCounter();
-                    log.LogEntrys(FileName, DateTime.Now, watcherTypes);
-                }));
+                    string message = DateTime.Now + " -> " + FileName + " - " + watcherTypes.ToString() + owner;
+                    byte[] data = Encoding.UTF8.GetBytes(message);
+
+                    using (var udpClient = new UdpClient())
+                    {
+                        // Ziel-Endpunkt definieren
+                        var endpoint = new System.Net.IPEndPoint(System.Net.IPAddress.Loopback, 5000);
+
+                        Ping ping = new Ping();
+                        PingReply reply = ping.Send("localhost");
+
+                        if (reply.Status == IPStatus.Success)
+                        {
+                            // UDP-Paket senden
+                            await udpClient.SendAsync(data, data.Length, endpoint);
+                            await Task.Delay(1000);
+
+                            log._wLogger("Successfully connected to the server on localhost:5000 and sent data.");
+                            log._wLogger("Data: " + message);
+                        }
+                        else
+                        {
+                            logger._wLogger("Server host not reachable, stopping FileWatcher and disabling further UDP sends...");
+                            Stop();
+                            is_senddataenabled = false;
+                            MessageBox.Show("Could not reach the server on localhost:5000. FileWatcher has been stopped and SendData is now disabled.", "Server not reachable", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+
+
+
+                    }
+
+                    
+                    
+                }
+                else
+                {
+                   
+
+                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+                    {
+                        AddtoList($"{DateTime.Now} -> {FileName} - {watcherTypes}", watcherTypes, owner);
+                        AutoScroll();
+                        DisplayCounter();
+                        log.LogEntrys(FileName, DateTime.Now, watcherTypes);
+                    }));
+
+                }
+
+
+                   
             }
             catch (Exception ex)
             {
@@ -627,22 +703,6 @@ namespace FileWatcher
                     //get only the filename from the filename variable
                     FileInfo fileInfo = new FileInfo(fileName);
                     string extension = fileInfo.Extension;
-
-                    /*if (string.IsNullOrEmpty(extension))
-                    {
-                        string message = $"Date: {date}\nFileName: {fileName}\nAction: {action}\nType: Directory";
-                        MessageBox.Show(message, "Information", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
-                    else
-                    {
-                        int extensionIndex = fileName.LastIndexOf(extension, StringComparison.OrdinalIgnoreCase);
-                        int lastIndex = fileName.LastIndexOf("\\", extensionIndex, StringComparison.OrdinalIgnoreCase);
-
-                        string fileNameWithoutPath = fileName.Substring(lastIndex + 1);
-
-                        string message = $"Date: {date}\nFileName: {fileNameWithoutPath}\nAction: {action}\nType: File";
-                        MessageBox.Show(message, $"{fileNameWithoutPath}", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }*/
 
                     string type = string.IsNullOrEmpty(extension) ? "Directory" : "File";
                     var fileDetailsWindow = new FiileDetailsWindow(date, fileName, action, type);

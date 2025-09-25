@@ -25,10 +25,11 @@ namespace FileWatcher.Classes.Logging
         private static StringBuilder sb3 = new StringBuilder();
 
         public static string Path = MainWindow.pfad;
+        private static readonly object errorlock = new object();
 
 
         //public static string Path { get => path; set => path = value; }
-        
+
 
         /// <summary>
         /// Dies ist der Error Logger
@@ -73,8 +74,8 @@ namespace FileWatcher.Classes.Logging
         {
             try
             {
-                await Task.Run(async () => {
-
+                await Task.Run(() =>
+                {
                     if (!Directory.Exists(Statics.appdata + @"\FileWatcher"))
                     {
                         MessageBox.Show("There is no FileWatcher Directory, please restart the FileWatcher, or create a new Direcotry under %appdata% named FileWatcher!", "No FileWatcher Directory", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -83,22 +84,23 @@ namespace FileWatcher.Classes.Logging
                     {
                         string fwpath = GetPath();
 
-                        error.Append(DateTime.Now.ToLongDateString() + "\t" + ex.Message + "\r\n");
-                        error.Append(DateTime.Now.ToLongDateString() + "\t" + ex.StackTrace + "\r\n");
-
-                        File.AppendAllText(fwpath + @"\error.log", error.ToString() + "\r\n");
-
-                        await Task.Run(() =>
+                        lock (errorlock)
                         {
+                            error.Append(DateTime.Now.ToLongDateString() + "\t" + ex.Message + "\r\n");
+                            error.Append(DateTime.Now.ToLongDateString() + "\t" + ex.StackTrace + "\r\n");
+
+                            File.AppendAllText(fwpath + @"\error.log", error.ToString() + "\r\n");
+
+                            // Optional: synchron schreiben, da wir im Lock sind
                             using (StreamWriter writer = new StreamWriter(fwpath + @"\error.log", true))
                             {
-                                writer.WriteLineAsync(error.ToString());
+                                writer.WriteLine(error.ToString());
                             }
-                        });
-                        error.Clear();
+                            error.Clear();
+                        }
                     }
                 });
-               
+
             }
             catch ( Exception exe)
             {
@@ -115,7 +117,7 @@ namespace FileWatcher.Classes.Logging
         {
             try
             {
-                await Task.Run(async () =>
+                await Task.Run(() =>
                 {
                     if (!Directory.Exists(Statics.appdata + @"\FileWatcher"))
                     {
@@ -123,20 +125,17 @@ namespace FileWatcher.Classes.Logging
                     }
                     else
                     {
-                        sb.Append(DateTime.Now.ToLongDateString() + "\t" + DateTime.Now.ToLongTimeString() + "\t" + message + "\r\n").ToString();
-                        //File.AppendAllText(Statics.appdata + @"\FileWatcher\Logs\log.log", sb.ToString());
-
-                        using (StreamWriter writer = new StreamWriter(Logger.Path + @"\log.log", true))
+                        lock (sb)
                         {
-                            await writer.WriteLineAsync(sb.ToString()); 
+                            sb.Append(DateTime.Now.ToLongDateString() + "\t" + DateTime.Now.ToLongTimeString() + "\t" + message + "\r\n");
+                            using (StreamWriter writer = new StreamWriter(Logger.Path + @"\log.log", true))
+                            {
+                                writer.WriteLine(sb.ToString());
+                            }
+                            sb.Clear();
                         }
-                        sb.Clear();
                     }
                 });
-                
-
-
-                
             }
             catch (Exception ex)
             {

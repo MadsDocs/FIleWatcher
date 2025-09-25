@@ -79,47 +79,6 @@ namespace FileWatcher.Classes.FileSystem
             }
         }
 
-        private void Gatherer()
-        {
-            if (is_Home)
-            {
-                log._wLogger("<ROOT DIR CREATED>");
-                os = Environment.OSVersion.Version.ToString();
-                currdir = Environment.CurrentDirectory;
-
-                try
-                {
-                    if ( currdir == @"C:\Users\mario\documents\visual studio 2015\Projects\FileWatcher\FileWatcher\bin\Debug")
-                    {
-
-                    }
-                    else
-                    {
-                        
-                    }
-                }
-                catch ( Exception ex )
-                {
-                    if ( is_Home )
-                    {
-                        log.ExLogger(ex);
-                    }
-                    else
-                    {
-
-                    }
-                }
-
-                log._wLogger("OS: " + os);
-
-                ///TODO Updater schreiben!
-            }
-            else
-            {
-
-            }
-        }
-
         public void ReadVersion ()
         {
             //BLA
