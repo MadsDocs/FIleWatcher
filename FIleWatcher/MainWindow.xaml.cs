@@ -524,9 +524,7 @@ namespace FileWatcher
                     
                 }
                 else
-                {
-                   
-
+                { 
                     Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
                     {
                         AddtoList($"{DateTime.Now} -> {FileName} - {watcherTypes}", watcherTypes, owner);

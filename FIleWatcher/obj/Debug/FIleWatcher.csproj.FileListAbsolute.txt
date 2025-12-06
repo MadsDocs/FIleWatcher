@@ -244,7 +244,6 @@ C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\bin
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\bin\Debug\FileWatcher.pdb
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\bin\Debug\System.Memory.xml
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\obj\Debug\FileWatcher.csproj.AssemblyReference.cache
-C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\obj\Debug\FileWatcher.exe.config
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\obj\Debug\Classes\CORE\FileSystem\FiileDetailsWindow.baml
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\obj\Debug\Changelog.g.cs
 C:\Users\mario\OneDrive\Projects\FileWatcher_forgejo\FileWatcher\FileWatcher\obj\Debug\Classes\CORE\FileSystem\FiileDetailsWindow.g.cs
