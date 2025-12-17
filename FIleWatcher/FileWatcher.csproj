@@ -20,7 +20,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <StartupObject />
+    <StartupObject>FileWatcher.App</StartupObject>
   </PropertyGroup>
   <ItemGroup>
     <AppDesigner Include="Properties\" />

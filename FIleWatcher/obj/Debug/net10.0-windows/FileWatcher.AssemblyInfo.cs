@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FileWatcher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c69405d8d6605c91d78a27624436bc759fc033bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21363cbd60d1f766b2e7dbaa886f057deba919b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("FileWatcher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FileWatcher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
