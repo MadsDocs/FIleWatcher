@@ -177,7 +177,8 @@ namespace FileWatcher.Classes.Logging
                         //Get the Owner of the File
                         if (File.Exists(path.ToString()))
                         {
-                            FileSecurity fsec = File.GetAccessControl(path.ToString());
+                            FileInfo finfo2 = new FileInfo(path.ToString());
+                            FileSecurity fsec = finfo2.GetAccessControl();
                             IdentityReference idOwner = fsec.GetOwner(typeof(NTAccount));
                             IdentityReference idGroup = fsec.GetGroup(typeof(NTAccount));
 
@@ -278,8 +279,8 @@ namespace FileWatcher.Classes.Logging
 
                     string fattributes = attributes.Attributes.ToString();
 
-                    var besitzer = File.GetAccessControl(name).GetOwner(typeof(NTAccount));
-                    var gruppe = File.GetAccessControl(name).GetGroup(typeof(NTAccount));
+                    var besitzer = new FileInfo(name).GetAccessControl().GetOwner(typeof(NTAccount));
+                    var gruppe = new FileInfo(name).GetAccessControl().GetGroup(typeof(NTAccount));
 
 
 

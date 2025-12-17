@@ -17,8 +17,6 @@ using System.Text.RegularExpressions;
 using System.Security.AccessControl;
 
 using System.Threading.Tasks;
-using System.Web.UI.WebControls.Expressions;
-using System.Web.UI.WebControls;
 using FileWatcher.Properties;
 using FileWatcher.Classes.CORE.FileSystem;
 using System.Text;
@@ -190,13 +188,12 @@ namespace FileWatcher
 
             }
         }
-        /*
+        
         private async void Fsw_Deleted(object sender, FileSystemEventArgs e)
         {
             try
             {
-                await Task.Run(() => {
-
+                await Task.Run(async () => {
                     FileInfo info = new FileInfo(e.Name);
                     string owner = fo.GetOwnerofFile(e.Name);
                     string windir = Environment.GetEnvironmentVariable("windir");
@@ -224,12 +221,10 @@ namespace FileWatcher
                         }
                         else
                         {
-                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            await DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
                             counter++;
                         }
                     }
-                    //Original Code
-
                 });
                 
             }
@@ -241,11 +236,11 @@ namespace FileWatcher
 
         }
 
-        /*private async void Fsw_Renamed(object sender, FileSystemEventArgs e)
+        private async void Fsw_Renamed(object sender, FileSystemEventArgs e)
         {
             try
             {
-                await Task.Run(() => {
+                await Task.Run(async () => {
                     FileInfo info = new FileInfo(e.Name);
                     string owner = fo.GetOwnerofFile(e.Name);
                     string windir = Environment.GetEnvironmentVariable("windir");
@@ -273,7 +268,7 @@ namespace FileWatcher
                         }
                         else
                         {
-                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            await DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
                             counter++;
                         }
                     }
@@ -291,7 +286,7 @@ namespace FileWatcher
         {
             try
             {
-                await Task.Run(() =>
+                await Task.Run(async () =>
                 {
                     FileInfo info = new FileInfo(e.Name);
                     string owner = fo.GetOwnerofFile(e.Name);
@@ -320,7 +315,7 @@ namespace FileWatcher
                         }
                         else
                         {
-                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            await DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
                             counter++;
                         }
                     }
@@ -343,8 +338,7 @@ namespace FileWatcher
         {
             try
             {
-                await Task.Run(() => {
-
+                await Task.Run(async () => {
                     FileInfo info = new FileInfo(e.Name);
                     string owner = fo.GetOwnerofFile(e.Name);
                     string windir = Environment.GetEnvironmentVariable("windir");
@@ -372,7 +366,7 @@ namespace FileWatcher
                         }
                         else
                         {
-                            DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
+                            await DisplayFiles(WatcherChangeTypes.Deleted, e.Name, owner);
                             counter++;
                         }
                     }
@@ -386,7 +380,7 @@ namespace FileWatcher
                 log.ExLogger(ex);
             }
         }
-        */
+        
         private void InitializeFileSystemWatcher()
         {
             //fsw.Path = @"C:\";
@@ -406,7 +400,7 @@ namespace FileWatcher
         {
             try
             {
-                await Task.Run(() =>
+                await Task.Run(async () =>
                 {
                     FileInfo info = new FileInfo(e.FullPath);
                     string owner = fo.GetOwnerofFile(e.FullPath);
@@ -429,13 +423,13 @@ namespace FileWatcher
                     {
                         if (string.IsNullOrEmpty(owner))
                         {
-                            //logger._wLogger("Datei ohne Besitzer gefunden, wird nicht geloggt...");
-                            DisplayFiles(e.ChangeType, e.FullPath,"");
+                            // Await the call to DisplayFiles to avoid CS4014
+                            await DisplayFiles(e.ChangeType, e.FullPath, "");
                             counter++;
                         }
                         else
                         {
-                            DisplayFiles(e.ChangeType, e.FullPath, owner);
+                            await DisplayFiles(e.ChangeType, e.FullPath, owner);
                             counter++;
                         }
                     }
@@ -454,34 +448,34 @@ namespace FileWatcher
 
             try
             {
-                /*if (watcherTypes == WatcherChangeTypes.Changed)
+                if (watcherTypes == WatcherChangeTypes.Changed)
                 {
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes, owner); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes, owner); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
                 }
                 else if (watcherTypes == WatcherChangeTypes.Created)
                 {
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
                 }
                 else if (watcherTypes == WatcherChangeTypes.Deleted)
                 {
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
                 }
                 else if (watcherTypes == WatcherChangeTypes.Renamed)
                 {
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
-                }*/
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AddtoList(string.Format("{0} -> {1} - {2}", DateTime.Now, FileName, watcherTypes.ToString()), watcherTypes,owner); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { AutoScroll(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { DisplayCounter(); }));
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() => { log.LogEntrys(FileName, DateTime.Now, watcherTypes); }));
+                }
 
                 
                 
@@ -524,8 +518,8 @@ namespace FileWatcher
                     
                 }
                 else
-                { 
-                    Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+                {
+                    await Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
                     {
                         AddtoList($"{DateTime.Now} -> {FileName} - {watcherTypes}", watcherTypes, owner);
                         AutoScroll();
