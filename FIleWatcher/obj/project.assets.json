@@ -25,6 +25,28 @@
           "Build/Microsoft.AspNetCore.SystemWebAdapters.targets": {}
         }
       },
+      "System.Management/10.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/System.Management.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/System.Management.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net8.0/_._": {}
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net10.0/System.Management.dll": {
+            "assetType": "runtime",
+            "rid": "win"
+          }
+        }
+      },
       "System.Runtime.Caching/8.0.0": {
         "type": "package",
         "compile": {
@@ -73,6 +95,38 @@
         "microsoft.aspnetcore.systemwebadapters.nuspec"
       ]
     },
+    "System.Management/10.0.1": {
+      "sha512": "/mywt9LtfYM+QbnIPPqdES/qWWU3tkorSDHPX99KYhCTtxdjGFmLcz7QwpAAeBKU0o+rZzEcpKZlrtEr1Xq39g==",
+      "type": "package",
+      "path": "system.management/10.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net8.0/_._",
+        "buildTransitive/netcoreapp2.0/System.Management.targets",
+        "lib/net10.0/System.Management.dll",
+        "lib/net10.0/System.Management.xml",
+        "lib/net462/_._",
+        "lib/net8.0/System.Management.dll",
+        "lib/net8.0/System.Management.xml",
+        "lib/net9.0/System.Management.dll",
+        "lib/net9.0/System.Management.xml",
+        "lib/netstandard2.0/System.Management.dll",
+        "lib/netstandard2.0/System.Management.xml",
+        "runtimes/win/lib/net10.0/System.Management.dll",
+        "runtimes/win/lib/net10.0/System.Management.xml",
+        "runtimes/win/lib/net8.0/System.Management.dll",
+        "runtimes/win/lib/net8.0/System.Management.xml",
+        "runtimes/win/lib/net9.0/System.Management.dll",
+        "runtimes/win/lib/net9.0/System.Management.xml",
+        "system.management.10.0.1.nupkg.sha512",
+        "system.management.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
     "System.Runtime.Caching/8.0.0": {
       "sha512": "4TmlmvGp4kzZomm7J2HJn6IIx0UUrQyhBDyb5O1XiunZlQImXW+B8b7W/sTPcXhSf9rp5NR5aDtQllwbB5elOQ==",
       "type": "package",
@@ -115,7 +169,8 @@
   },
   "projectFileDependencyGroups": {
     "net10.0-windows7.0": [
-      "Microsoft.AspNetCore.SystemWebAdapters >= 2.1.0"
+      "Microsoft.AspNetCore.SystemWebAdapters >= 2.1.0",
+      "System.Management >= 10.0.1"
     ]
   },
   "packageFolders": {
@@ -125,11 +180,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
+      "projectUniqueName": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
       "projectName": "FileWatcher",
-      "projectPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
+      "projectPath": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
       "packagesPath": "C:\\Users\\mario\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\obj\\",
+      "outputPath": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -171,6 +226,10 @@
           "Microsoft.AspNetCore.SystemWebAdapters": {
             "target": "Package",
             "version": "[2.1.0, )"
+          },
+          "System.Management": {
+            "target": "Package",
+            "version": "[10.0.1, )"
           }
         },
         "imports": [

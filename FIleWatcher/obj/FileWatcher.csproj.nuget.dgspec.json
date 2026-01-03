@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj": {}
+    "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj": {}
   },
   "projects": {
-    "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj": {
+    "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
+        "projectUniqueName": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
         "projectName": "FileWatcher",
-        "projectPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
+        "projectPath": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
         "packagesPath": "C:\\Users\\mario\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\obj\\",
+        "outputPath": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -53,6 +53,10 @@
             "Microsoft.AspNetCore.SystemWebAdapters": {
               "target": "Package",
               "version": "[2.1.0, )"
+            },
+            "System.Management": {
+              "target": "Package",
+              "version": "[10.0.1, )"
             }
           },
           "imports": [

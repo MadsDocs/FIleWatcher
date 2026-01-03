@@ -128,7 +128,7 @@ namespace FileWatcher.Classes.Logging
                         lock (sb)
                         {
                             sb.Append(DateTime.Now.ToLongDateString() + "\t" + DateTime.Now.ToLongTimeString() + "\t" + message + "\r\n");
-                            using (StreamWriter writer = new StreamWriter(Logger.Path + @"\log.log", true))
+                            using (StreamWriter writer = new StreamWriter(Logger.Path + @"\log.log", true, Encoding.UTF8))
                             {
                                 writer.WriteLine(sb.ToString());
                             }
@@ -203,11 +203,11 @@ namespace FileWatcher.Classes.Logging
                                         sb2.Append("Owner: " + idOwner + "\r\n");
                                         sb2.Append("Group: " + idGroup + "\r\n");
                                         sb2.Append("\r\n");
-                                        //File.AppendAllText(Path + @"\entries.log", sb2.ToString());
+                                        
 
 
 
-                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true))
+                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
                                         {
                                             await writer.WriteLineAsync(sb2.ToString());
                                         }
@@ -234,9 +234,9 @@ namespace FileWatcher.Classes.Logging
                                         sb2.Append("Owner: " + idOwner + "\r\n");
                                         sb2.Append("Group: " + idGroup + "\r\n");
                                         sb2.Append("\r\n");
-                                        //File.AppendAllText(Path + @"\entries.log", sb2.ToString());
+                                        
 
-                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true))
+                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
                                         {
                                             await writer.WriteLineAsync(sb2.ToString());
                                         }

@@ -17,6 +17,22 @@
           }
         }
       },
+      "System.Management/10.0.1": {
+        "runtime": {
+          "lib/net10.0/System.Management.dll": {
+            "assemblyVersion": "10.0.0.1",
+            "fileVersion": "10.0.125.57005"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net10.0/System.Management.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.1",
+            "fileVersion": "10.0.125.57005"
+          }
+        }
+      },
       "System.Runtime.Caching/8.0.0": {
         "runtime": {
           "lib/net8.0/System.Runtime.Caching.dll": {
@@ -42,6 +58,13 @@
       "sha512": "sha512-R5zDdn9O1nCAZTiHDJl2fdXaNlkpZ9RmQ2lNrAz+jtjdUHyL6JnSfXGfIQtMD/5PFBvDKbG3s4zoAjTRLdvi+A==",
       "path": "microsoft.aspnetcore.systemwebadapters/2.1.0",
       "hashPath": "microsoft.aspnetcore.systemwebadapters.2.1.0.nupkg.sha512"
+    },
+    "System.Management/10.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-/mywt9LtfYM+QbnIPPqdES/qWWU3tkorSDHPX99KYhCTtxdjGFmLcz7QwpAAeBKU0o+rZzEcpKZlrtEr1Xq39g==",
+      "path": "system.management/10.0.1",
+      "hashPath": "system.management.10.0.1.nupkg.sha512"
     },
     "System.Runtime.Caching/8.0.0": {
       "type": "package",

@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "NNyPGJsvphc=",
+  "dgSpecHash": "85TUFj9HtOI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
+  "projectFilePath": "F:\\FileWatcher\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\mario\\.nuget\\packages\\microsoft.aspnetcore.systemwebadapters\\2.1.0\\microsoft.aspnetcore.systemwebadapters.2.1.0.nupkg.sha512",
+    "C:\\Users\\mario\\.nuget\\packages\\system.management\\10.0.1\\system.management.10.0.1.nupkg.sha512",
     "C:\\Users\\mario\\.nuget\\packages\\system.runtime.caching\\8.0.0\\system.runtime.caching.8.0.0.nupkg.sha512"
   ],
   "logs": []

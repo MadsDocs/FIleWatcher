@@ -1,29 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\",
+  "WorkspaceRootPath": "F:\\FileWatcher\\FileWatcher\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\filewatcher.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\filewatcher.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\logs_bereinigung.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\logs_bereinigung.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\filewatcher.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\filewatcher.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\filedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\filedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\logging\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\logging\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\logs_bereinigung.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\logs_bereinigung.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|c:\\users\\mario\\onedrive\\projects\\filewatcher_forgejo_modernization\\filewatcher\\filewatcher\\logs_bereinigung.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\logs_bereinigung.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\logs_bereinigung.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
@@ -34,21 +42,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "FileWatcher",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
-              "RelativeDocumentMoniker": "FileWatcher\\FileWatcher.csproj",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
-              "RelativeToolTip": "FileWatcher\\FileWatcher.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-12-17T22:29:11.766Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
@@ -67,59 +62,98 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FileWatcher",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
-              "RelativeDocumentMoniker": "FileWatcher\\FileWatcher.csproj",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FileWatcher\\FileWatcher.csproj",
-              "RelativeToolTip": "FileWatcher\\FileWatcher.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2025-12-17T21:54:18.008Z",
+              "DocumentIndex": 3,
+              "Title": "FileDetailsViewModel.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T21:23:29.72Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FiileDetailsWindow.xaml.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowEYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T20:45:14.865Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Logs_Bereinigung.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
-              "RelativeDocumentMoniker": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
-              "RelativeToolTip": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAD4v0AAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-17T21:39:22.416Z",
+              "Title": "FiileDetailsWindow.xaml",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-03T20:45:08.035Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MainWindow.xaml.cs",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
-              "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
-              "RelativeToolTip": "FIleWatcher\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAO4BAAAAAAAAAAAAwBICAAAAAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "Logger.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAYwIMAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-07T11:49:45.162Z"
+              "WhenOpened": "2025-12-20T12:32:44.415Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
+              "Title": "Logs_Bereinigung.xaml.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
+              "ViewState": "AgIAADUAAAAAAAAAAAD4vyUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T21:39:22.416Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAJ8CAAAAAAAAAAAkwLsCAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T11:49:45.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "MainWindow.xaml",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\MainWindow.xaml",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml",
               "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\MainWindow.xaml",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml",
               "RelativeToolTip": "FIleWatcher\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2025-12-07T11:49:40.416Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Logs_Bereinigung.xaml",
-              "DocumentMoniker": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml",
               "RelativeDocumentMoniker": "FIleWatcher\\Logs_Bereinigung.xaml",
-              "ToolTip": "C:\\Users\\mario\\OneDrive\\Projects\\FileWatcher_forgejo_modernization\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml",
               "RelativeToolTip": "FIleWatcher\\Logs_Bereinigung.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2025-12-07T11:49:09.083Z"
