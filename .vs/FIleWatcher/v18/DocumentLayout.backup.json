@@ -3,24 +3,32 @@
   "WorkspaceRootPath": "F:\\FileWatcher\\FileWatcher\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\filedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\filedetailsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\showinfra.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\showinfra.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\fw_network\\infrachecker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\fw_network\\infrachecker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\fw_network\\senddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\fw_network\\senddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\logging\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\logging\\logger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|solutionrelative:filewatcher\\classes\\core\\filesystem\\fiiledetailswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8548A1C-8B38-4B6D-B06A-5775C0180D08}|FileWatcher\\FileWatcher.csproj|f:\\filewatcher\\filewatcher\\filewatcher\\logs_bereinigung.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -42,7 +50,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Bookmark",
@@ -62,83 +70,106 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "FileDetailsViewModel.cs",
-              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
-              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
-              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
-              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FileDetailsViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAQAAAAwAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "infrachecker.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FW_Network\\infrachecker.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FW_Network\\infrachecker.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FW_Network\\infrachecker.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FW_Network\\infrachecker.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-03T21:23:29.72Z",
+              "WhenOpened": "2026-05-10T10:09:26.844Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "SendData.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FW_Network\\SendData.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FW_Network\\SendData.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FW_Network\\SendData.cs",
+              "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FW_Network\\SendData.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAawFQAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T07:42:21.056Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "FiileDetailsWindow.xaml.cs",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
               "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
               "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
               "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAkwFgAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAYwEoAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-03T20:45:14.865Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-03T20:45:14.865Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "FiileDetailsWindow.xaml",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
               "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
               "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
               "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\FileSystem\\FiileDetailsWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-01-03T20:45:08.035Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-03T20:45:08.035Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Logger.cs",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
               "RelativeDocumentMoniker": "FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
               "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
               "RelativeToolTip": "FIleWatcher\\Classes\\CORE\\Logging\\Logger.cs",
-              "ViewState": "AgIAAGkAAAAAAAAAAAAYwIMAAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAIwMMAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-20T12:32:44.415Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-20T12:32:44.415Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Logs_Bereinigung.xaml.cs",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
               "RelativeDocumentMoniker": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
               "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml.cs",
               "RelativeToolTip": "FIleWatcher\\Logs_Bereinigung.xaml.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAD4vyUAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-17T21:39:22.416Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml.cs",
               "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml.cs",
               "RelativeToolTip": "FIleWatcher\\MainWindow.xaml.cs",
-              "ViewState": "AgIAAJ8CAAAAAAAAAAAkwLsCAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAP8BAAAAAAAAAAAAABsCAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-07T11:49:45.162Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "ShowInfra.xaml.cs",
+              "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\ShowInfra.xaml.cs",
+              "RelativeDocumentMoniker": "FIleWatcher\\ShowInfra.xaml.cs",
+              "ToolTip": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\ShowInfra.xaml.cs",
+              "RelativeToolTip": "FIleWatcher\\ShowInfra.xaml.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAlwBUAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-10T10:09:36.195Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\MainWindow.xaml",
               "RelativeDocumentMoniker": "FIleWatcher\\MainWindow.xaml",
@@ -149,7 +180,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "Logs_Bereinigung.xaml",
               "DocumentMoniker": "F:\\FileWatcher\\FileWatcher\\FIleWatcher\\Logs_Bereinigung.xaml",
               "RelativeDocumentMoniker": "FIleWatcher\\Logs_Bereinigung.xaml",

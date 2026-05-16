@@ -19,6 +19,7 @@ using System.Security.AccessControl;
 using System.Threading.Tasks;
 using FileWatcher.Properties;
 using FileWatcher.Classes.CORE.FileSystem;
+using FileWatcher.Classes.CORE.FW_Network;
 using System.Text;
 using System.Net.Sockets;
 using System.Threading;
@@ -46,6 +47,7 @@ namespace FileWatcher
         private static ShowLog logs = new ShowLog();
         private static bool is_senddataenabled = false;
 
+        private SendData _dataSender;
 
         public static string pfad = log.GetPath();
         private int pfcounter = 0;
@@ -482,36 +484,29 @@ namespace FileWatcher
 
                 if (is_senddataenabled)
                 {
-                    string message = DateTime.Now + " -> " + FileName + " - " + watcherTypes.ToString() + owner;
-                    byte[] data = Encoding.UTF8.GetBytes(message);
+                   string message = DateTime.Now + " -> " + FileName + " - " + watcherTypes.ToString() + owner;
+                    log._wLogger("SendData is enabled, starting dataTransfer..");
 
-                    using (var udpClient = new UdpClient())
+                    if(await CheckServerAvailability())
                     {
-                        // Ziel-Endpunkt definieren
-                        var endpoint = new System.Net.IPEndPoint(System.Net.IPAddress.Loopback, 5000);
+                        _dataSender = SendData.instance;
+                    }
+                    else
+                    {
+                        is_senddataenabled = false;
+                        MessageBox.Show("Server not reachable. SendData disabled.",
+                                       "Connection Error",
+                                       MessageBoxButton.OK,
+                                       MessageBoxImage.Warning);
+                    }
 
-                        Ping ping = new Ping();
-                        PingReply reply = ping.Send("localhost");
-
-                        if (reply.Status == IPStatus.Success)
-                        {
-                            // UDP-Paket senden
-                            await udpClient.SendAsync(data, data.Length, endpoint);
-                            await Task.Delay(1000);
-
-                            log._wLogger("Successfully connected to the server on localhost:5000 and sent data.");
-                            log._wLogger("Data: " + message);
-                        }
-                        else
-                        {
-                            logger._wLogger("Server host not reachable, stopping FileWatcher and disabling further UDP sends...");
-                            Stop();
-                            is_senddataenabled = false;
-                            MessageBox.Show("Could not reach the server on localhost:5000. FileWatcher has been stopped and SendData is now disabled.", "Server not reachable", MessageBoxButton.OK, MessageBoxImage.Error);
-                        }
-
-
-
+                    try
+                    {
+                        await _dataSender.SendAsync(message);
+                    }
+                    catch ( Exception ex)
+                    {
+                        log.ExLogger(ex);
                     }
 
                     
@@ -536,6 +531,21 @@ namespace FileWatcher
             {
                 log.ExLogger(ex);
             }
+        }
+
+        private async Task<bool> CheckServerAvailability()
+        {
+            /*try
+            {
+                using Ping ping = new Ping();
+                PingReply reply = await ping.SendPingAsync("192.168.0.47", 2000);
+                return reply.Status == IPStatus.Success;
+            }
+            catch
+            {
+                return false;
+            }*/
+            return true;
         }
 
         public void AddtoList(string text, WatcherChangeTypes types, string owner)

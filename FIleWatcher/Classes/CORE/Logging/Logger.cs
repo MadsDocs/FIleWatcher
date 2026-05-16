@@ -172,91 +172,97 @@ namespace FileWatcher.Classes.Logging
                         path = path.Replace("Renamed", " ");
                         path = path.Replace("->", " ");
                         path = path.Replace("}", "");
-                        FileInfo finfo = new FileInfo(path);
 
-                        //Get the Owner of the File
-                        if (File.Exists(path.ToString()))
+                        if (path == null || path.Contains("../") || path.Contains(@"..\"))
                         {
-                            FileInfo finfo2 = new FileInfo(path.ToString());
-                            FileSecurity fsec = finfo2.GetAccessControl();
-                            IdentityReference idOwner = fsec.GetOwner(typeof(NTAccount));
-                            IdentityReference idGroup = fsec.GetGroup(typeof(NTAccount));
-
-                            if (attributes.Length != Statics.max_length)
+                            throw new ArgumentException("Invalid Path detected...");
+                        }
+                        else
+                        {
+                            FileInfo finfo = new FileInfo(path);
+                            //Get the Owner of the File
+                            if (File.Exists(path.ToString()))
                             {
+                                FileInfo finfo2 = new FileInfo(path.ToString());
+                                FileSecurity fsec = finfo2.GetAccessControl();
+                                IdentityReference idOwner = fsec.GetOwner(typeof(NTAccount));
+                                IdentityReference idGroup = fsec.GetGroup(typeof(NTAccount));
 
-                                string extension = attributes.Extension;
-
-                                if (extension == ".tmp")
+                                if (attributes.Length != Statics.max_length)
                                 {
-                                    if (Path == "INVALID" || Path == string.Empty)
+
+                                    string extension = attributes.Extension;
+
+                                    if (extension == ".tmp")
                                     {
-                                        _wLogger("Kann Entries.log nicht schreiben da der Pfad invalid ist!");
+                                        if (Path == "INVALID" || Path == string.Empty)
+                                        {
+                                            _wLogger("Kann Entries.log nicht schreiben da der Pfad invalid ist!");
+                                        }
+                                        else
+                                        {
+                                            sb2.Append(DateTime.Now.Date.ToLongDateString() + " " + DateTime.Now.ToLongTimeString() + "\r\n");
+                                            sb2.Append(name + "\r\n");
+                                            sb2.Append("Changed to Type: " + types + "\r\n");
+                                            sb2.Append("Creation Time: " + creationTime.ToString() + "\r\n");
+                                            sb2.Append("Attributes: " + fattributes + "\r\n");
+                                            sb2.Append("Owner: " + idOwner + "\r\n");
+                                            sb2.Append("Group: " + idGroup + "\r\n");
+                                            sb2.Append("\r\n");
+
+
+
+
+                                            using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
+                                            {
+                                                await writer.WriteLineAsync(sb2.ToString());
+                                            }
+
+                                            sb2.Clear();
+
+                                        }
                                     }
                                     else
                                     {
-                                        sb2.Append(DateTime.Now.Date.ToLongDateString() + " " + DateTime.Now.ToLongTimeString() + "\r\n");
-                                        sb2.Append(name + "\r\n");
-                                        sb2.Append("Changed to Type: " + types + "\r\n");
-                                        sb2.Append("Creation Time: " + creationTime.ToString() + "\r\n");
-                                        sb2.Append("Attributes: " + fattributes + "\r\n");
-                                        sb2.Append("Owner: " + idOwner + "\r\n");
-                                        sb2.Append("Group: " + idGroup + "\r\n");
-                                        sb2.Append("\r\n");
-                                        
-
-
-
-                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
+                                        if (Path == "INVALID" || Path == string.Empty)
                                         {
-                                            await writer.WriteLineAsync(sb2.ToString());
+                                            _wLogger("Kann Entries.log nicht schreiben da der Pfad invalid ist!");
                                         }
-                                            
-                                        sb2.Clear();
+                                        else
+                                        {
+                                            long length2 = attributes.Length;
+                                            sb2.Append(DateTime.Now.Date.ToLongDateString() + " " + DateTime.Now.ToLongTimeString() + "\r\n");
+                                            sb2.Append(name + "\r\n");
+                                            sb2.Append("Changed to Type: " + types + "\r\n");
+                                            sb2.Append("Creation Time: " + creationTime.ToString() + "\r\n");
+                                            sb2.Append("Attributes: " + fattributes + "\r\n");
+                                            sb2.Append("Length: " + length2 + "\r\n");
+                                            sb2.Append("Owner: " + idOwner + "\r\n");
+                                            sb2.Append("Group: " + idGroup + "\r\n");
+                                            sb2.Append("\r\n");
 
+
+                                            using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
+                                            {
+                                                await writer.WriteLineAsync(sb2.ToString());
+                                            }
+                                            sb2.Clear();
+                                        }
                                     }
                                 }
                                 else
                                 {
-                                    if (Path == "INVALID" || Path == string.Empty)
-                                    {
-                                        _wLogger("Kann Entries.log nicht schreiben da der Pfad invalid ist!");
-                                    }
-                                    else
-                                    {
-                                        long length2 = attributes.Length;
-                                        sb2.Append(DateTime.Now.Date.ToLongDateString() + " " + DateTime.Now.ToLongTimeString() + "\r\n");
-                                        sb2.Append(name + "\r\n");
-                                        sb2.Append("Changed to Type: " + types + "\r\n");
-                                        sb2.Append("Creation Time: " + creationTime.ToString() + "\r\n");
-                                        sb2.Append("Attributes: " + fattributes + "\r\n");
-                                        sb2.Append("Length: " + length2 + "\r\n");
-                                        sb2.Append("Owner: " + idOwner + "\r\n");
-                                        sb2.Append("Group: " + idGroup + "\r\n");
-                                        sb2.Append("\r\n");
-                                        
-
-                                        using (StreamWriter writer = new StreamWriter(Path + @"\entries.log", true, Encoding.UTF8))
-                                        {
-                                            await writer.WriteLineAsync(sb2.ToString());
-                                        }
-                                        sb2.Clear();
-                                    }
+                                    sb2.Append(DateTime.Now.ToLongDateString() + "\t" + DateTime.Now.ToLongTimeString() + "\t" + "== Datei wurde nicht mitgeloggt! " + attributes.Name + " == ");
                                 }
+
                             }
                             else
                             {
-                                sb2.Append(DateTime.Now.ToLongDateString() + "\t" + DateTime.Now.ToLongTimeString() + "\t" + "== Datei wurde nicht mitgeloggt! " + attributes.Name + " == ");
-                            }
 
-                        }
-                        else
-                        {
-                            
+                            }
                         }
                     }
                 });
-                
             }
             catch (Exception ex)
             {

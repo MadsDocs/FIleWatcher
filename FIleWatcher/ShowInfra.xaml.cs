@@ -27,7 +27,7 @@ namespace FileWatcher
         {
             InitializeComponent();
             txt_status.IsEnabled = false;
-            FileWatcher.Classes.Network.infrachecker infrachecker = new infrachecker();
+            FileWatcher.Classes.Network.Infrachecker infrachecker = new Infrachecker();
 
             string status = infrachecker.checkInfra();
             txt_status.Text = status;

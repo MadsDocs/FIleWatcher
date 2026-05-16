@@ -10,7 +10,7 @@ using FileWatcher.Classes.Logging;
 
 namespace FileWatcher.Classes.Network
 {
-    class infrachecker
+    class Infrachecker
     {
         private Logger log = new Logger();
 
