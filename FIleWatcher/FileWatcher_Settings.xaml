@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FileWatcher"
         mc:Ignorable="d"
-        Title="FileWatcher_Settings" Height="204" Width="557">
+        Title="FileWatcher_Settings" Height="204" Width="557" Loaded="Window_Loaded">
     <Grid Margin="0,0,0,-6">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="199*"/>
@@ -22,5 +22,6 @@
         <Label Grid.Column="1" Content="Password:" HorizontalAlignment="Left" Margin="43,52,0,0" VerticalAlignment="Top" Height="24" Width="70"/>
         <Label Grid.Column="1" Content="Database:" HorizontalAlignment="Left" Margin="43,76,0,0" VerticalAlignment="Top" Height="24" Width="70"/>
         <RadioButton x:Name="rdb_SendData" Content="SendDataToLocalServer" HorizontalAlignment="Left" Margin="10,58,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2" Width="146"/>
+        <Label Content="Label" HorizontalAlignment="Left" Margin="10,111,0,0" VerticalAlignment="Top" Width="488" Name="lbl_help" Grid.ColumnSpan="2"/>
     </Grid>
 </Window>

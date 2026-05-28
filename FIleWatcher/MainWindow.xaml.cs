@@ -489,6 +489,7 @@ namespace FileWatcher
 
                     if(await CheckServerAvailability())
                     {
+                        log._wLogger("SendData is activated, sending message");
                         _dataSender = SendData.instance;
                     }
                     else
